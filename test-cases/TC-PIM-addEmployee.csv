@@ -1,7 +1,7 @@
 ID,Modulo,Tipo,Tecnica,Escenario,Datos_Prueba,Resultado_Esperado
 TC-01,PIM-AddEmployee,Positivo,EP,Crear empleado con datos obligatorios válidos,FirstName=Carlos;LastName=Rogel;EmpId=0412,Empleado creado y visible en Employee List con el mismo ID
-TC-02,PIM-AddEmployee,Negativo,BVA,Intentar guardar con First Name vacío,FirstName="";LastName=Rogel,Bloquea guardado y muestra mensaje de campo obligatorio
-TC-03,PIM-AddEmployee,Negativo,EP,Intentar guardar First Name con solo espacios,FirstName="   ";LastName=Rogel,No debe crear registro valido; muestra validacion correspondiente
+TC-02,PIM-AddEmployee,Negativo,BVA,Intentar guardar con First Name vacío,"FirstName="""";LastName=Rogel",Bloquea guardado y muestra mensaje de campo obligatorio
+TC-03,PIM-AddEmployee,Negativo,EP,Intentar guardar First Name con solo espacios,"FirstName=""   "";LastName=Rogel",No debe crear registro valido; muestra validacion correspondiente
 TC-04,PIM-AddEmployee,Limite,BVA,First Name en limite superior exacto de 30 caracteres,FirstName=30_chars;LastName=Rogel,Guarda correctamente sin truncar ni fallar
 TC-05,PIM-AddEmployee,Limite,BVA,First Name excediendo limite (31 caracteres),FirstName=31_chars;LastName=Rogel,Rechaza entrada o indica limite maximo de caracteres
 TC-06,PIM-AddEmployee,Positivo,BVA,Crear login con password valido de 7 caracteres,Password=QaPass1!;Confirm=QaPass1!,Crea empleado y usuario habilitado para iniciar sesion
